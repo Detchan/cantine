@@ -1,0 +1,24 @@
+{
+  "admin": {
+    "password": "password",
+    "role": "admin",
+    "details": {
+      "nom": "Super",
+      "prenom": "Admin",
+      "dob": "1990-01-01",
+      "card_code": "0000",
+      "photo_path": ""
+    }
+  },
+  "dupont": {
+    "password": "familledupont",
+    "role": "user",
+    "details": {
+      "nom": "Dupont",
+      "prenom": "Jean",
+      "dob": "2010-05-15",
+      "card_code": "1234",
+      "photo_path": ""
+    }
+  }
+}

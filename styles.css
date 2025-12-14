@@ -1,0 +1,535 @@
+/* Fichier: styles.css - Version Complète et Mise à Jour */
+
+/* --- Styles de Base et Généralités --- */
+body {
+    font-family: Arial, sans-serif;
+    background: #eef3f8;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- Styles de l'Entête (Header) --- */
+.top {
+    background: #4aa3d9;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.top p {
+    margin-top: 0;
+    font-size: 14px;
+    color: #f0f0f0;
+}
+
+.top nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.top nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.top nav a.active {
+    background: #0084c8; /* Couleur active pour le lien courant */
+    font-weight: bold;
+}
+
+.separator {
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0 5px;
+}
+
+/* --- Messages de Statut (Banner) --- */
+.banner {
+    width: 90%;
+    max-width: 900px;
+    margin: 15px auto;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transform: translateY(-20px);
+    transition: 0.4s ease, height 0.4s, padding 0.4s;
+}
+
+.banner.error {
+    background: #ffd2d2;
+    color: #a00000;
+    border: 1px solid #ff8a8a;
+}
+
+.banner.success {
+    background: #d7ffd7;
+    color: #006622;
+    border: 1px solid #6bff8a;
+}
+
+.banner.show {
+    opacity: 1;
+    transform: translateY(0px);
+    height: auto;
+    padding: 12px 18px;
+}
+
+/* --- Layout Principal (index.php) --- */
+.main-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 0 15px;
+}
+
+.calendar-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    flex-grow: 1;
+}
+
+.sidebar {
+    width: 300px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h3 {
+    margin-top: 0;
+    color: #4aa3d9;
+    border-bottom: 2px solid #4aa3d9;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+#bookingList {
+    list-style: none;
+    padding: 0;
+}
+
+#bookingList li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 1.05em;
+}
+
+#bookingList li:last-child {
+    border-bottom: none;
+}
+
+/* --- Calendrier --- */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-header button {
+    background: #4aa3d9;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 18px;
+    line-height: 1;
+}
+
+#monthYear {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.day {
+    padding: 10px;
+    height: 50px;
+    background: #ffffff;
+    border: 1px solid #cfd7e1;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+.day.day-name {
+    background: #4aa3d9;
+    color: white;
+    font-weight: bold;
+    cursor: default;
+    border: 1px solid #4aa3d9;
+}
+
+.day.day-name:hover {
+    background: #4aa3d9;
+}
+
+.day.active:hover {
+    background: #e8f6ff;
+    border-color: #4aa3d9;
+}
+
+.day.disabled, .day.past {
+    cursor: default;
+    background: #f5f5f5;
+    color: #ccc;
+    pointer-events: none;
+}
+
+.day.today {
+    border: 2px solid #333;
+}
+
+.day.reserved {
+    background: #d9edf7;
+    border: 2px solid #4aa3d9;
+    color: #004085;
+    font-weight: bold;
+}
+
+.day.reserved:hover {
+    background: #cce5ff;
+}
+
+/* --- Page Menu (menu.php) --- */
+.menu-page {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.menu-card h2 {
+    color: #4aa3d9;
+    margin-top: 0;
+    border-bottom: 2px solid #4aa3d9;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.menu-card p {
+    margin: 8px 0;
+}
+
+/* --- Page Login (login.php) --- */
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    max-width: 350px;
+    margin: 100px auto;
+    text-align: center;
+}
+
+.login-box h2 {
+    color: #4aa3d9;
+    margin-bottom: 25px;
+}
+
+.login-box form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.login-box form button {
+    width: 100%;
+    padding: 12px;
+    background: #4aa3d9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.login-box form button:hover {
+    background: #378ac7;
+}
+
+.err {
+    color: #a00000;
+    background: #ffd2d2;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ff8a8a;
+    margin-bottom: 15px;
+}
+
+/* --- Pages Administration (admin.php et admin_menu.php) --- */
+.admin-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.admin-container h2 {
+    color: #4aa3d9;
+    border-bottom: 2px solid #4aa3d9;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+/* Style des formulaires de création */
+.creation-form fieldset {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.creation-form legend {
+    font-weight: bold;
+    color: #4aa3d9;
+    padding: 0 10px;
+}
+
+.creation-form label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+.creation-form input[type="text"],
+.creation-form input[type="password"],
+.creation-form input[type="date"],
+.creation-form input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.creation-form button[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #5cb85c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 20px;
+}
+
+.creation-form button[type="submit"]:hover {
+    background: #4cae4c;
+}
+
+/* --- Styles pour la Gestion du Menu (admin_menu.php) --- */
+
+.menu-status {
+    text-align: center;
+    padding: 10px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    color: white;
+    margin-left: 10px;
+    display: inline-block;
+}
+
+.status-badge.image-active {
+    background: #e67e22; /* Orange */
+}
+
+.status-badge.text-active {
+    background: #3498db; /* Bleu */
+}
+
+/* Gestion des Onglets */
+.menu-management-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+.tab-button {
+    background: #f1f1f1;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+    margin: 0 5px;
+    transition: background 0.3s;
+    font-weight: bold;
+    border-bottom: none;
+}
+
+.tab-button.active {
+    background: #4aa3d9;
+    color: white;
+    border-color: #4aa3d9;
+    border-bottom: 1px solid #4aa3d9;
+}
+
+.menu-tab-content {
+    border: 1px solid #ddd;
+    border-top: none;
+    padding: 20px;
+    border-radius: 0 0 8px 8px;
+    background: #fafafa;
+    margin-bottom: 20px;
+}
+
+.menu-text-form fieldset {
+    border: 1px solid #dcdcdc;
+    margin-bottom: 15px;
+}
+
+/* Bouton Dangereux (Désactiver) */
+.danger-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #e74c3c; 
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-top: 10px;
+}
+
+.danger-button:hover {
+    background: #c0392b;
+}
+
+/* --- Styles pour l'Affichage du Menu Image (menu.php) --- */
+
+.menu-image-display {
+    grid-column: 1 / -1; /* Prend toute la largeur dans la grille menu-page */
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.full-menu-image {
+    max-width: 100%;
+    height: auto;
+    margin-top: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ⚠️ Règle .pdf-link retirée car les PDF ne sont plus autorisés */
+
+/* --- Responsive Design --- */
+@media (max-width: 800px) {
+    .top {
+        flex-direction: column;
+        text-align: center;
+    }
+    .top nav {
+        margin-top: 10px;
+    }
+    .top h1 {
+        margin-bottom: 5px;
+    }
+    .main-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .calendar-container, .admin-container {
+        width: 100%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+    .sidebar {
+        width: 100%;
+        margin-top: 0;
+        box-sizing: border-box;
+    }
+    .menu-management-tabs {
+        flex-direction: column;
+        margin-bottom: 10px;
+    }
+    .tab-button {
+        width: 100%;
+        margin: 5px 0;
+        border-radius: 6px;
+    }
+    .menu-tab-content {
+        border-top: 1px solid #ddd;
+        border-radius: 8px;
+    }
+}
+@media (max-width: 480px) {
+    .calendar {
+        gap: 4px;
+    }
+    .day {
+        font-size: 14px;
+        height: 40px;
+    }
+}
